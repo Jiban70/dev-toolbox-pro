@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Markdown Preview Editor. Live-rendering Markdown editor with split-screen preview. Export as HTML. 100% private - data never leaves your browser.">
+    <meta name="keywords" content="markdown editor, markdown preview, markdown to html, live markdown editor, markdown tool">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Markdown Preview Editor - Free Online Tool">
+    <meta property="og:description" content="Live-rendering Markdown editor with instant preview. Privacy-focused, no data sent to servers.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/markdown-preview.html">
+    <title>Markdown Preview Editor - Live Markdown Renderer | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Editor Container */
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .editor-panel {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .panel-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .panel-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .panel-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        .editor-textarea {
+            width: 100%;
+            min-height: 500px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .editor-textarea:focus {
+            border-color: var(--accent);
+        }
+        
+        /* Preview Panel */
+        .preview-panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            min-height: 500px;
+            overflow: auto;
+            color: #24292f;
+        }
+        
+        .preview-panel h1, .preview-panel h2, .preview-panel h3,
+        .preview-panel h4, .preview-panel h5, .preview-panel h6 {
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #1f2328;
+        }
+        
+        .preview-panel h1 { font-size: 2rem; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+        .preview-panel h2 { font-size: 1.5rem; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+        .preview-panel h3 { font-size: 1.25rem; }
+        .preview-panel h4 { font-size: 1rem; }
+        
+        .preview-panel p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .preview-panel code {
+            background: rgba(175, 184, 193, 0.2);
+            padding: 0.2em 0.4em;
+            border-radius: 6px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.85em;
+        }
+        
+        .preview-panel pre {
+            background: #f6f8fa;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+        
+        .preview-panel pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        .preview-panel blockquote {
+            border-left: 4px solid #d0d7de;
+            padding-left: 1rem;
+            margin-left: 0;
+            color: #57606a;
+        }
+        
+        .preview-panel ul, .preview-panel ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .preview-panel li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .preview-panel a {
+            color: #0969da;
+            text-decoration: none;
+        }
+        
+        .preview-panel a:hover {
+            text-decoration: underline;
+        }
+        
+        .preview-panel img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .preview-panel table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        
+        .preview-panel th, .preview-panel td {
+            border: 1px solid #d0d7de;
+            padding: 0.5rem;
+        }
+        
+        .preview-panel th {
+            background: #f6f8fa;
+            font-weight: 600;
+        }
+        
+        .preview-panel hr {
+            border: none;
+            border-top: 1px solid #d0d7de;
+            margin: 1.5rem 0;
+        }
+        
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .action-btn.secondary:hover {
+            background: var(--border);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* Cheatsheet */
+        .cheatsheet-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .cheatsheet-panel h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .cheatsheet-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.75rem;
+        }
+        
+        .cheatsheet-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cheatsheet-item code {
+            color: var(--accent);
+            font-family: monospace;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+            
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>📝 Markdown Preview</h1>
+                <p>Live-rendering Markdown editor with split-screen preview and export options.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="editor-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Markdown</span>
+                        <div class="panel-actions">
+                            <button class="panel-btn" onclick="clearEditor()">Clear</button>
+                            <button class="panel-btn" onclick="loadSample()">Sample</button>
+                        </div>
+                    </div>
+                    <textarea id="markdownInput" class="editor-textarea" placeholder="Type your markdown here..."></textarea>
+                </div>
+                
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Preview</span>
+                        <div class="panel-actions">
+                            <button class="panel-btn" onclick="copyHTML()">Copy HTML</button>
+                        </div>
+                    </div>
+                    <div id="preview" class="preview-panel">
+                        <p style="color: #8c959f;">Start typing to see preview...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-bar">
+                <button class="action-btn primary" onclick="downloadMarkdown()">💾 Download MD</button>
+                <button class="action-btn secondary" onclick="downloadHTML()">📄 Download HTML</button>
+                <button class="action-btn secondary" onclick="copyMarkdown()">📋 Copy Markdown</button>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="cheatsheet-panel">
+                <h4>📝 Markdown Cheatsheet</h4>
+                <div class="cheatsheet-item"><code># Heading</code><span>H1</span></div>
+                <div class="cheatsheet-item"><code>## Heading</code><span>H2</span></div>
+                <div class="cheatsheet-item"><code>**bold**</code><span>Bold</span></div>
+                <div class="cheatsheet-item"><code>*italic*</code><span>Italic</span></div>
+                <div class="cheatsheet-item"><code>`code`</code><span>Code</span></div>
+                <div class="cheatsheet-item"><code>[link](url)</code><span>Link</span></div>
+                <div class="cheatsheet-item"><code>![alt](img)</code><span>Image</span></div>
+                <div class="cheatsheet-item"><code>- item</code><span>List</span></div>
+                <div class="cheatsheet-item"><code>> quote</code><span>Quote</span></div>
+                <div class="cheatsheet-item"><code>---</code><span>HR</span></div>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Simple Markdown Parser
+                const markdownInput = document.getElementById('markdownInput');
+                const preview = document.getElementById('preview');
+                
+                function parseMarkdown(md) {
+                    if (!md.trim()) return '<p style="color: #8c959f;">Start typing to see preview...</p>';
+                    
+                    let html = md
+                        // Escape HTML
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        
+                        // Headers
+                        .replace(/^###### (.*$)/gim, '<h6>$1</h6>')
+                        .replace(/^##### (.*$)/gim, '<h5>$1</h5>')
+                        .replace(/^#### (.*$)/gim, '<h4>$1</h4>')
+                        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                        
+                        // Bold & Italic
+                        .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                        .replace(/___(.*?)___/g, '<strong><em>$1</em></strong>')
+                        .replace(/__(.*?)__/g, '<strong>$1</strong>')
+                        .replace(/_(.*?)_/g, '<em>$1</em>')
+                        
+                        // Code blocks
+                        .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                        .replace(/`([^`]+)`/g, '<code>$1</code>')
+                        
+                        // Blockquotes
+                        .replace(/^&gt; (.*$)/gim, '<blockquote>$1</blockquote>')
+                        
+                        // Links
+                        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+                        
+                        // Images
+                        .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2">')
+                        
+                        // Horizontal rule
+                        .replace(/^---$/gim, '<hr>')
+                        .replace(/^\*\*\*$/gim, '<hr>')
+                        
+                        // Unordered lists
+                        .replace(/^\- (.*$)/gim, '<li>$1</li>')
+                        .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
+                        .replace(/<\/ul>\s*<ul>/g, '')
+                        
+                        // Ordered lists
+                        .replace(/^\d+\. (.*$)/gim, '<li>$1</li>')
+                        
+                        // Line breaks
+                        .replace(/\n/g, '<br>');
+                    
+                    return html;
+                }
+                
+                // Update preview
+                function updatePreview() {
+                    const md = markdownInput.value;
+                    preview.innerHTML = parseMarkdown(md);
+                    
+                    try {
+                        localStorage.setItem('dtp_markdown', md);
+                    } catch (e) {
+                        console.warn('Error saving:', e.message);
+                    }
+                }
+                
+                // Event listener
+                markdownInput.addEventListener('input', updatePreview);
+                
+                // Clear editor
+                window.clearEditor = function() {
+                    markdownInput.value = '';
+                    updatePreview();
+                };
+                
+                // Load sample
+                window.loadSample = function() {
+                    const sample = `# Welcome to Markdown Preview
+
+This is a **live** markdown editor with instant preview.
+
+## Features
+
+- *Real-time* preview
+- **Syntax highlighting**
+- Code blocks
+- And more!
+
+## Code Example
+
+\`\`\`javascript
+function hello() {
+    console.log("Hello, World!");
+}
+\`\`\`
+
+## Quote
+
+> "The best way to predict the future is to invent it."
+> — Alan Kay
+
+## Links & Images
+
+[Visit GitHub](https://github.com)
+
+---
+
+Enjoy writing! 📝`;
+                    
+                    markdownInput.value = sample;
+                    updatePreview();
+                };
+                
+                // Copy HTML
+                window.copyHTML = function() {
+                    const html = preview.innerHTML;
+                    navigator.clipboard.writeText(html).then(function() {
+                        showToast('HTML copied!');
+                    });
+                };
+                
+                // Copy Markdown
+                window.copyMarkdown = function() {
+                    const md = markdownInput.value;
+                    if (!md) {
+                        showToast('Nothing to copy', 'error');
+                        return;
+                    }
+                    navigator.clipboard.writeText(md).then(function() {
+                        showToast('Markdown copied!');
+                    });
+                };
+                
+                // Download Markdown
+                window.downloadMarkdown = function() {
+                    const md = markdownInput.value;
+                    if (!md) {
+                        showToast('Nothing to download', 'error');
+                        return;
+                    }
+                    
+                    const blob = new Blob([md], { type: 'text/markdown' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'document.md';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('Downloaded!');
+                };
+                
+                // Download HTML
+                window.downloadHTML = function() {
+                    const html = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Markdown Document</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; line-height: 1.6; }
+        code { background: #f4f4f4; padding: 0.2em 0.4em; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+        pre code { background: none; padding: 0; }
+        blockquote { border-left: 4px solid #ddd; padding-left: 1rem; margin-left: 0; color: #666; }
+        img { max-width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+${preview.innerHTML}
+</body>
+</html>`;
+                    
+                    const blob = new Blob([html], { type: 'text/html' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'document.html';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('Downloaded!');
+                };
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/markdown-preview.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast
+                function showToast(message, type) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.style.background = type === 'error' ? 'var(--error)' : 'var(--success)';
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Load saved content
+                function loadSettings() {
+                    try {
+                        const saved = localStorage.getItem('dtp_markdown');
+                        if (saved) {
+                            markdownInput.value = saved;
+                            updatePreview();
+                        }
+                    } catch (e) {
+                        console.warn('Error loading:', e.message);
+                    }
+                }
+                
+                // Initialize
+                loadSettings();
+                
+                console.log('✅ Markdown Preview loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free CSS Unit Converter. Convert pixels to REM, EM, VH, VW, and more. Essential tool for responsive web design.">
+    <meta name="keywords" content="CSS unit converter, pixel to rem, pixel to em, px to rem, responsive design tool">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="CSS Unit Converter - Free Developer Tool">
+    <meta property="og:description" content="Convert CSS units instantly. PX to REM, EM, VH, VW and more. Free and privacy-focused.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/unit-converter.html">
+    <title>CSS Unit Converter - PX to REM/EM/VH/VW | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Converter Grid */
+        .converter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .converter-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: all 0.2s;
+        }
+        
+        .converter-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .converter-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .converter-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .converter-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.6rem 0.8rem;
+            color: var(--text-primary);
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .converter-input:focus {
+            border-color: var(--accent);
+        }
+        
+        .converter-unit {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.6rem 0.8rem;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .copy-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        /* Base Font Size */
+        .base-size-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .base-size-section h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .base-size-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .base-size-control label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .base-size-input {
+            width: 80px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem;
+            color: var(--text-primary);
+            font-family: monospace;
+            text-align: center;
+        }
+        
+        .preset-sizes {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .preset-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        
+        .preset-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        /* Quick Convert */
+        .quick-convert {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+        
+        .quick-convert h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .quick-input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-input {
+            flex: 1;
+            min-width: 100px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 1.1rem;
+            outline: none;
+        }
+        
+        .quick-input:focus {
+            border-color: var(--accent);
+        }
+        
+        .quick-select {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            min-width: 100px;
+        }
+        
+        .quick-result {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-align: center;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* Reference Table */
+        .reference-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .reference-panel h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .reference-table {
+            width: 100%;
+            font-size: 0.8rem;
+        }
+        
+        .reference-table tr {
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .reference-table td {
+            padding: 0.4rem 0;
+            color: var(--text-secondary);
+        }
+        
+        .reference-table td:last-child {
+            color: var(--accent);
+            font-family: monospace;
+            text-align: right;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .converter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>📏 Unit Converter</h1>
+                <p>Convert pixels to REM, EM, and other CSS units essential for responsive design.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="base-size-section">
+                <h3>⚙️ Base Font Size</h3>
+                <div class="base-size-control">
+                    <label>Root font-size:</label>
+                    <input type="number" class="base-size-input" id="baseSize" value="16" min="1">
+                    <span>px</span>
+                    <div class="preset-sizes">
+                        <button class="preset-btn" onclick="setBaseSize(16)">16px</button>
+                        <button class="preset-btn" onclick="setBaseSize(14)">14px</button>
+                        <button class="preset-btn" onclick="setBaseSize(18)">18px</button>
+                        <button class="preset-btn" onclick="setBaseSize(20)">20px</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-convert">
+                <h3>⚡ Quick Convert</h3>
+                <div class="quick-input-group">
+                    <input type="number" class="quick-input" id="quickInput" placeholder="Enter value" value="16">
+                    <select class="quick-select" id="quickFrom">
+                        <option value="px">PX</option>
+                        <option value="rem">REM</option>
+                        <option value="em">EM</option>
+                        <option value="pt">PT</option>
+                        <option value="percent">%</option>
+                    </select>
+                    <span style="color: var(--text-secondary);">to</span>
+                    <select class="quick-select" id="quickTo">
+                        <option value="rem">REM</option>
+                        <option value="px">PX</option>
+                        <option value="em">EM</option>
+                        <option value="pt">PT</option>
+                        <option value="percent">%</option>
+                    </select>
+                </div>
+                <div class="quick-result" id="quickResult">1 rem</div>
+            </div>
+            
+            <div class="converter-grid" style="margin-top: 1.5rem;">
+                <div class="converter-card">
+                    <h3>📐 PX to REM</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="pxToRem" placeholder="PX">
+                        <span class="converter-unit">rem</span>
+                        <button class="copy-btn" onclick="copyValue('pxToRemResult')">📋</button>
+                    </div>
+                    <div id="pxToRemResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+                
+                <div class="converter-card">
+                    <h3>📐 REM to PX</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="remToPx" placeholder="REM">
+                        <span class="converter-unit">px</span>
+                        <button class="copy-btn" onclick="copyValue('remToPxResult')">📋</button>
+                    </div>
+                    <div id="remToPxResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+                
+                <div class="converter-card">
+                    <h3>📐 PX to EM</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="pxToEm" placeholder="PX">
+                        <span class="converter-unit">em</span>
+                        <button class="copy-btn" onclick="copyValue('pxToEmResult')">📋</button>
+                    </div>
+                    <div id="pxToEmResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+                
+                <div class="converter-card">
+                    <h3>📐 PX to PT</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="pxToPt" placeholder="PX">
+                        <span class="converter-unit">pt</span>
+                        <button class="copy-btn" onclick="copyValue('pxToPtResult')">📋</button>
+                    </div>
+                    <div id="pxToPtResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+                
+                <div class="converter-card">
+                    <h3>📐 PX to %</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="pxToPercent" placeholder="PX">
+                        <span class="converter-unit">%</span>
+                        <button class="copy-btn" onclick="copyValue('pxToPercentResult')">📋</button>
+                    </div>
+                    <div id="pxToPercentResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+                
+                <div class="converter-card">
+                    <h3>📐 PX to VW (1920px)</h3>
+                    <div class="converter-input-group">
+                        <input type="number" class="converter-input" id="pxToVw" placeholder="PX">
+                        <span class="converter-unit">vw</span>
+                        <button class="copy-btn" onclick="copyValue('pxToVwResult')">📋</button>
+                    </div>
+                    <div id="pxToVwResult" style="margin-top: 0.5rem; font-family: monospace; color: var(--accent);"></div>
+                </div>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="reference-panel">
+                <h4>📖 Common Values</h4>
+                <table class="reference-table">
+                    <tr><td>8px</td><td>0.5rem</td></tr>
+                    <tr><td>12px</td><td>0.75rem</td></tr>
+                    <tr><td>14px</td><td>0.875rem</td></tr>
+                    <tr><td>16px</td><td>1rem</td></tr>
+                    <tr><td>18px</td><td>1.125rem</td></tr>
+                    <tr><td>20px</td><td>1.25rem</td></tr>
+                    <tr><td>24px</td><td>1.5rem</td></tr>
+                    <tr><td>32px</td><td>2rem</td></tr>
+                    <tr><td>48px</td><td>3rem</td></tr>
+                    <tr><td>64px</td><td>4rem</td></tr>
+                </table>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Elements
+                const baseSizeInput = document.getElementById('baseSize');
+                const quickInput = document.getElementById('quickInput');
+                const quickFrom = document.getElementById('quickFrom');
+                const quickTo = document.getElementById('quickTo');
+                const quickResult = document.getElementById('quickResult');
+                
+                // Converter inputs
+                const pxToRem = document.getElementById('pxToRem');
+                const remToPx = document.getElementById('remToPx');
+                const pxToEm = document.getElementById('pxToEm');
+                const pxToPt = document.getElementById('pxToPt');
+                const pxToPercent = document.getElementById('pxToPercent');
+                const pxToVw = document.getElementById('pxToVw');
+                
+                // Result elements
+                const pxToRemResult = document.getElementById('pxToRemResult');
+                const remToPxResult = document.getElementById('remToPxResult');
+                const pxToEmResult = document.getElementById('pxToEmResult');
+                const pxToPtResult = document.getElementById('pxToPtResult');
+                const pxToPercentResult = document.getElementById('pxToPercentResult');
+                const pxToVwResult = document.getElementById('pxToVwResult');
+                
+                let baseSize = 16;
+                
+                // Set base size
+                window.setBaseSize = function(size) {
+                    baseSize = size;
+                    baseSizeInput.value = size;
+                    updateAllConversions();
+                    saveSettings();
+                };
+                
+                // Update all conversions
+                function updateAllConversions() {
+                    baseSize = parseFloat(baseSizeInput.value) || 16;
+                    
+                    // PX to REM
+                    if (pxToRem.value) {
+                        pxToRemResult.textContent = (pxToRem.value / baseSize).toFixed(4) + ' rem';
+                    }
+                    
+                    // REM to PX
+                    if (remToPx.value) {
+                        remToPxResult.textContent = (remToPx.value * baseSize).toFixed(2) + ' px';
+                    }
+                    
+                    // PX to EM
+                    if (pxToEm.value) {
+                        pxToEmResult.textContent = (pxToEm.value / baseSize).toFixed(4) + ' em';
+                    }
+                    
+                    // PX to PT (1pt = 1.333px)
+                    if (pxToPt.value) {
+                        pxToPtResult.textContent = (pxToPt.value * 0.75).toFixed(2) + ' pt';
+                    }
+                    
+                    // PX to %
+                    if (pxToPercent.value) {
+                        pxToPercentResult.textContent = ((pxToPercent.value / baseSize) * 100).toFixed(2) + ' %';
+                    }
+                    
+                    // PX to VW (assuming 1920px viewport)
+                    if (pxToVw.value) {
+                        pxToVwResult.textContent = ((pxToVw.value / 1920) * 100).toFixed(4) + ' vw';
+                    }
+                    
+                    // Quick convert
+                    quickConvert();
+                }
+                
+                // Quick convert
+                function quickConvert() {
+                    const value = parseFloat(quickInput.value) || 0;
+                    const from = quickFrom.value;
+                    const to = quickTo.value;
+                    
+                    let pxValue;
+                    
+                    // Convert to PX first
+                    switch(from) {
+                        case 'px': pxValue = value; break;
+                        case 'rem': pxValue = value * baseSize; break;
+                        case 'em': pxValue = value * baseSize; break;
+                        case 'pt': pxValue = value * 1.333; break;
+                        case 'percent': pxValue = (value / 100) * baseSize; break;
+                        default: pxValue = value;
+                    }
+                    
+                    // Convert from PX to target
+                    let result;
+                    switch(to) {
+                        case 'px': result = pxValue; break;
+                        case 'rem': result = pxValue / baseSize; break;
+                        case 'em': result = pxValue / baseSize; break;
+                        case 'pt': result = pxValue * 0.75; break;
+                        case 'percent': result = (pxValue / baseSize) * 100; break;
+                        default: result = pxValue;
+                    }
+                    
+                    // Format result
+                    let formatted = result;
+                    if (result < 0.01) formatted = result.toFixed(6);
+                    else if (result < 1) formatted = result.toFixed(4);
+                    else if (result < 10) formatted = result.toFixed(3);
+                    else formatted = result.toFixed(2);
+                    
+                    quickResult.textContent = formatted + ' ' + to;
+                }
+                
+                // Copy value
+                window.copyValue = function(elementId) {
+                    const element = document.getElementById(elementId);
+                    const text = element.textContent.trim();
+                    if (text) {
+                        navigator.clipboard.writeText(text).then(function() {
+                            showToast('Copied: ' + text);
+                        });
+                    }
+                };
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/unit-converter.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast
+                function showToast(message) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Save settings
+                function saveSettings() {
+                    try {
+                        localStorage.setItem('dtp_unit_baseSize', baseSize);
+                    } catch (e) {
+                        console.warn('Error saving settings:', e.message);
+                    }
+                }
+                
+                // Load settings
+                function loadSettings() {
+                    try {
+                        const saved = localStorage.getItem('dtp_unit_baseSize');
+                        if (saved) {
+                            baseSize = parseFloat(saved);
+                            baseSizeInput.value = baseSize;
+                        }
+                    } catch (e) {
+                        console.warn('Error loading settings:', e.message);
+                    }
+                }
+                
+                // Event listeners
+                baseSizeInput.addEventListener('input', function() {
+                    updateAllConversions();
+                    saveSettings();
+                });
+                
+                quickInput.addEventListener('input', quickConvert);
+                quickFrom.addEventListener('change', quickConvert);
+                quickTo.addEventListener('change', quickConvert);
+                
+                pxToRem.addEventListener('input', updateAllConversions);
+                remToPx.addEventListener('input', updateAllConversions);
+                pxToEm.addEventListener('input', updateAllConversions);
+                pxToPt.addEventListener('input', updateAllConversions);
+                pxToPercent.addEventListener('input', updateAllConversions);
+                pxToVw.addEventListener('input', updateAllConversions);
+                
+                // Initialize
+                loadSettings();
+                updateAllConversions();
+                
+                console.log('✅ Unit Converter loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>

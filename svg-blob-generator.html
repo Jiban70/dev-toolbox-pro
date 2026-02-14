@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free SVG Blob Generator. Create organic, random SVG shapes for backgrounds, illustrations, and design elements. Export as SVG or PNG.">
+    <meta name="keywords" content="SVG blob generator, organic shapes, SVG generator, blob shapes, random SVG">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="SVG Blob Generator - Free Organic Shape Tool">
+    <meta property="og:description" content="Generate random organic SVG blobs for your designs. Free, instant, privacy-focused.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/svg-blob-generator.html">
+    <title>SVG Blob Generator - Free Organic Shape Creator | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Preview Area */
+        .preview-container {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preview-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, var(--bg-tertiary) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--bg-tertiary) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--bg-tertiary) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--bg-tertiary) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.3;
+        }
+        
+        #blobSvg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Controls */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .control-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .control-group label span {
+            color: var(--accent);
+            font-family: monospace;
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--accent-hover);
+            transform: scale(1.1);
+        }
+        
+        .color-input {
+            width: 100%;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            cursor: pointer;
+        }
+        
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .action-btn.secondary:hover {
+            background: var(--border);
+        }
+        
+        /* Code Output */
+        .code-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .code-header span {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .copy-code-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        
+        .copy-code-btn:hover {
+            background: var(--border);
+        }
+        
+        .code-output {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 150px;
+            overflow: auto;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* History Panel */
+        .history-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .history-panel h4 {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .history-item {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .history-item:hover {
+            border-color: var(--accent);
+        }
+        
+        .history-item svg {
+            width: 100%;
+            height: 60px;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .preview-container {
+                min-height: 300px;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>🎨 SVG Blob Generator</h1>
+                <p>Create organic, random SVG shapes for backgrounds, illustrations, and design elements.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="preview-container">
+                <svg id="blobSvg" width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <path id="blobPath" fill="#58a6ff"></path>
+                </svg>
+            </div>
+            
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Complexity <span id="complexityValue">5</span></label>
+                    <input type="range" class="slider" id="complexity" min="3" max="10" value="5">
+                </div>
+                
+                <div class="control-group">
+                    <label>Smoothness <span id="smoothnessValue">0.5</span></label>
+                    <input type="range" class="slider" id="smoothness" min="1" max="10" value="5">
+                </div>
+                
+                <div class="control-group">
+                    <label>Size <span id="sizeValue">150</span></label>
+                    <input type="range" class="slider" id="size" min="50" max="180" value="150">
+                </div>
+                
+                <div class="control-group">
+                    <label>Fill Color</label>
+                    <input type="color" class="color-input" id="fillColor" value="#58a6ff">
+                </div>
+                
+                <div class="control-group">
+                    <label>Stroke Width <span id="strokeValue">0</span></label>
+                    <input type="range" class="slider" id="strokeWidth" min="0" max="20" value="0">
+                </div>
+                
+                <div class="control-group">
+                    <label>Stroke Color</label>
+                    <input type="color" class="color-input" id="strokeColor" value="#ffffff">
+                </div>
+            </div>
+            
+            <div class="action-bar">
+                <button class="action-btn primary" onclick="generateBlob()">🎲 Generate New</button>
+                <button class="action-btn secondary" onclick="downloadSVG()">💾 Download SVG</button>
+                <button class="action-btn secondary" onclick="copySVG()">📋 Copy SVG</button>
+            </div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <span>SVG Code</span>
+                    <button class="copy-code-btn" onclick="copySVGCode()">📋 Copy Code</button>
+                </div>
+                <pre class="code-output" id="codeOutput"></pre>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="history-panel">
+                <h4>📜 Recent Blobs</h4>
+                <div id="historyList"></div>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Elements
+                const blobPath = document.getElementById('blobPath');
+                const codeOutput = document.getElementById('codeOutput');
+                const historyList = document.getElementById('historyList');
+                
+                const complexityInput = document.getElementById('complexity');
+                const smoothnessInput = document.getElementById('smoothness');
+                const sizeInput = document.getElementById('size');
+                const fillColorInput = document.getElementById('fillColor');
+                const strokeWidthInput = document.getElementById('strokeWidth');
+                const strokeColorInput = document.getElementById('strokeColor');
+                
+                const complexityValue = document.getElementById('complexityValue');
+                const smoothnessValue = document.getElementById('smoothnessValue');
+                const sizeValue = document.getElementById('sizeValue');
+                const strokeValue = document.getElementById('strokeValue');
+                
+                let blobHistory = [];
+                
+                // Generate random blob using spline curves
+                function createBlobPath(cx, cy, radius, complexity, smoothness) {
+                    const points = [];
+                    const angleStep = (Math.PI * 2) / complexity;
+                    
+                    for (let i = 0; i < complexity; i++) {
+                        const angle = i * angleStep;
+                        const variance = radius * (0.5 + Math.random() * smoothness);
+                        const x = cx + Math.cos(angle) * variance;
+                        const y = cy + Math.sin(angle) * variance;
+                        points.push({ x, y });
+                    }
+                    
+                    // Close the path with smooth curves
+                    let path = 'M ' + points[0].x + ' ' + points[0].y;
+                    
+                    for (let i = 0; i < points.length; i++) {
+                        const p0 = points[i];
+                        const p1 = points[(i + 1) % points.length];
+                        const p2 = points[(i + 2) % points.length];
+                        
+                        const cp1x = p0.x + (p1.x - points[(i - 1 + points.length) % points.length].x) / 6;
+                        const cp1y = p0.y + (p1.y - points[(i - 1 + points.length) % points.length].y) / 6;
+                        const cp2x = p1.x - (p2.x - p0.x) / 6;
+                        const cp2y = p1.y - (p2.y - p0.y) / 6;
+                        
+                        path += ' C ' + cp1x + ' ' + cp1y + ', ' + cp2x + ' ' + cp2y + ', ' + p1.x + ' ' + p1.y;
+                    }
+                    
+                    path += ' Z';
+                    return path;
+                }
+                
+                // Generate blob
+                window.generateBlob = function(saveToHistory = true) {
+                    const complexity = parseInt(complexityInput.value);
+                    const smoothness = parseInt(smoothnessInput.value) / 10;
+                    const size = parseInt(sizeInput.value);
+                    const fillColor = fillColorInput.value;
+                    const strokeWidth = parseInt(strokeWidthInput.value);
+                    const strokeColor = strokeColorInput.value;
+                    
+                    // Update value displays
+                    complexityValue.textContent = complexity;
+                    smoothnessValue.textContent = smoothness;
+                    sizeValue.textContent = size;
+                    strokeValue.textContent = strokeWidth;
+                    
+                    // Generate path
+                    const pathData = createBlobPath(200, 200, size, complexity, smoothness);
+                    
+                    // Apply to SVG
+                    blobPath.setAttribute('d', pathData);
+                    blobPath.setAttribute('fill', fillColor);
+                    blobPath.setAttribute('stroke', strokeColor);
+                    blobPath.setAttribute('stroke-width', strokeWidth);
+                    
+                    // Update code output
+                    const svgCode = '<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">\n' +
+                        '  <path d="' + pathData + '"\n' +
+                        '        fill="' + fillColor + '"\n' +
+                        '        stroke="' + strokeColor + '"\n' +
+                        '        stroke-width="' + strokeWidth + '"/>\n' +
+                        '</svg>';
+                    codeOutput.textContent = svgCode;
+                    
+                    // Save to history
+                    if (saveToHistory) {
+                        addToHistory(pathData, fillColor, strokeColor, strokeWidth);
+                    }
+                    
+                    // Save settings
+                    saveSettings();
+                };
+                
+                // Add to history
+                function addToHistory(pathData, fill, stroke, strokeWidth) {
+                    blobHistory.unshift({ pathData, fill, stroke, strokeWidth });
+                    if (blobHistory.length > 5) blobHistory.pop();
+                    
+                    renderHistory();
+                    
+                    try {
+                        localStorage.setItem('dtp_blob_history', JSON.stringify(blobHistory));
+                    } catch (e) {
+                        console.warn('Error saving history:', e.message);
+                    }
+                }
+                
+                // Render history
+                function renderHistory() {
+                    historyList.innerHTML = '';
+                    blobHistory.forEach((blob, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'history-item';
+                        item.innerHTML = '<svg viewBox="0 0 400 400"><path d="' + blob.pathData + '" fill="' + blob.fill + '" stroke="' + blob.stroke + '" stroke-width="' + blob.strokeWidth + '"></path></svg>';
+                        item.onclick = function() {
+                            blobPath.setAttribute('d', blob.pathData);
+                            blobPath.setAttribute('fill', blob.fill);
+                            blobPath.setAttribute('stroke', blob.stroke);
+                            blobPath.setAttribute('stroke-width', blob.strokeWidth);
+                            fillColorInput.value = blob.fill;
+                            strokeColorInput.value = blob.stroke;
+                            strokeWidthInput.value = blob.strokeWidth;
+                            generateBlob(false);
+                        };
+                        historyList.appendChild(item);
+                    });
+                }
+                
+                // Load history
+                function loadHistory() {
+                    try {
+                        const saved = localStorage.getItem('dtp_blob_history');
+                        if (saved) {
+                            blobHistory = JSON.parse(saved);
+                            renderHistory();
+                        }
+                    } catch (e) {
+                        console.warn('Error loading history:', e.message);
+                    }
+                }
+                
+                // Save settings
+                function saveSettings() {
+                    try {
+                        const settings = {
+                            complexity: complexityInput.value,
+                            smoothness: smoothnessInput.value,
+                            size: sizeInput.value,
+                            fillColor: fillColorInput.value,
+                            strokeWidth: strokeWidthInput.value,
+                            strokeColor: strokeColorInput.value
+                        };
+                        localStorage.setItem('dtp_blob_settings', JSON.stringify(settings));
+                    } catch (e) {
+                        console.warn('Error saving settings:', e.message);
+                    }
+                }
+                
+                // Load settings
+                function loadSettings() {
+                    try {
+                        const saved = localStorage.getItem('dtp_blob_settings');
+                        if (saved) {
+                            const settings = JSON.parse(saved);
+                            complexityInput.value = settings.complexity || 5;
+                            smoothnessInput.value = settings.smoothness || 5;
+                            sizeInput.value = settings.size || 150;
+                            fillColorInput.value = settings.fillColor || '#58a6ff';
+                            strokeWidthInput.value = settings.strokeWidth || 0;
+                            strokeColorInput.value = settings.strokeColor || '#ffffff';
+                        }
+                    } catch (e) {
+                        console.warn('Error loading settings:', e.message);
+                    }
+                }
+                
+                // Download SVG
+                window.downloadSVG = function() {
+                    const svgData = document.getElementById('blobSvg').outerHTML;
+                    const blob = new Blob([svgData], { type: 'image/svg+xml' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'blob-' + Date.now() + '.svg';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('SVG downloaded!');
+                };
+                
+                // Copy SVG
+                window.copySVG = function() {
+                    const svgData = document.getElementById('blobSvg').outerHTML;
+                    navigator.clipboard.writeText(svgData).then(function() {
+                        showToast('SVG copied!');
+                    }).catch(function() {
+                        showToast('Failed to copy', 'error');
+                    });
+                };
+                
+                // Copy SVG Code
+                window.copySVGCode = function() {
+                    const code = codeOutput.textContent;
+                    navigator.clipboard.writeText(code).then(function() {
+                        showToast('Code copied!');
+                    }).catch(function() {
+                        showToast('Failed to copy', 'error');
+                    });
+                };
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/svg-blob-generator.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast
+                function showToast(message, type) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.style.background = type === 'error' ? 'var(--error)' : 'var(--success)';
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Event listeners
+                complexityInput.addEventListener('input', function() { generateBlob(false); });
+                smoothnessInput.addEventListener('input', function() { generateBlob(false); });
+                sizeInput.addEventListener('input', function() { generateBlob(false); });
+                fillColorInput.addEventListener('input', function() { generateBlob(false); });
+                strokeWidthInput.addEventListener('input', function() { generateBlob(false); });
+                strokeColorInput.addEventListener('input', function() { generateBlob(false); });
+                
+                // Initialize
+                loadSettings();
+                loadHistory();
+                generateBlob(false);
+                
+                console.log('✅ SVG Blob Generator loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>

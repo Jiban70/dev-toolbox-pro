@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Color Palette Generator. HEX/RGB/HSL color mixer, converter, and contrast checker for accessibility. 100% private - data never leaves your browser.">
+    <meta name="keywords" content="color palette generator, color converter, HEX to RGB, contrast checker, color accessibility">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Color Palette Generator - Free Design Tool">
+    <meta property="og:description" content="Generate color palettes, convert between color formats, and check contrast ratios. Privacy-focused.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/color-palette.html">
+    <title>Color Palette Generator - HEX/RGB/HSL Converter | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+            --warning: #f0883e;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Color Picker Section */
+        .color-picker-section {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+        
+        .color-input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .color-input {
+            width: 120px;
+            height: 120px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: none;
+        }
+        
+        .color-input::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        
+        .color-input::-webkit-color-swatch {
+            border: 3px solid var(--border);
+            border-radius: 12px;
+        }
+        
+        .random-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .random-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        /* Color Values */
+        .color-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .value-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .value-card label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .value-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .value-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem;
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .value-copy {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .value-copy:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        /* Sliders */
+        .sliders-section {
+            margin-bottom: 2rem;
+        }
+        
+        .slider-group {
+            margin-bottom: 1rem;
+        }
+        
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .slider-group label span {
+            color: var(--accent);
+            font-family: monospace;
+        }
+        
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            background: var(--accent-hover);
+            transform: scale(1.1);
+        }
+        
+        /* Contrast Checker */
+        .contrast-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contrast-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .contrast-colors {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .contrast-color {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .contrast-color label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contrast-preview {
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border: 2px solid var(--border);
+        }
+        
+        .contrast-input {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem;
+            color: var(--text-primary);
+            font-family: monospace;
+        }
+        
+        .contrast-result {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .contrast-ratio {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .contrast-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .contrast-badge.pass {
+            background: rgba(35, 134, 54, 0.2);
+            color: #3fb950;
+        }
+        
+        .contrast-badge.fail {
+            background: rgba(248, 81, 73, 0.2);
+            color: var(--error);
+        }
+        
+        /* Palette Generator */
+        .palette-section {
+            margin-bottom: 2rem;
+        }
+        
+        .palette-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.5rem;
+        }
+        
+        .palette-color {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .palette-color:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+        
+        .palette-color span {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            right: 4px;
+            font-size: 0.65rem;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            padding: 2px;
+            border-radius: 3px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .palette-color:hover span {
+            opacity: 1;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* Saved Colors */
+        .saved-colors {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .saved-colors h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .saved-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .saved-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: all 0.2s;
+        }
+        
+        .saved-item:hover {
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+            
+            .color-picker-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>🎨 Color Palette</h1>
+                <p>HEX/RGB/HSL color mixer, converter, and contrast checker for accessibility.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="color-picker-section">
+                <div class="color-input-wrapper">
+                    <input type="color" class="color-input" id="colorPicker" value="#58a6ff">
+                    <button class="random-btn" onclick="randomColor()">🎲 Random</button>
+                </div>
+                
+                <div class="color-values">
+                    <div class="value-card">
+                        <label>HEX</label>
+                        <div class="value-input-group">
+                            <input type="text" class="value-input" id="hexValue" value="#58a6ff">
+                            <button class="value-copy" onclick="copyValue('hexValue')">📋</button>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <label>RGB</label>
+                        <div class="value-input-group">
+                            <input type="text" class="value-input" id="rgbValue" value="rgb(88, 166, 255)">
+                            <button class="value-copy" onclick="copyValue('rgbValue')">📋</button>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <label>HSL</label>
+                        <div class="value-input-group">
+                            <input type="text" class="value-input" id="hslValue" value="hsl(212, 100%, 67%)">
+                            <button class="value-copy" onclick="copyValue('hslValue')">📋</button>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <label>CSS</label>
+                        <div class="value-input-group">
+                            <input type="text" class="value-input" id="cssValue" value="color: #58a6ff;">
+                            <button class="value-copy" onclick="copyValue('cssValue')">📋</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sliders-section">
+                <div class="slider-group">
+                    <label>Hue <span id="hueValue">212°</span></label>
+                    <input type="range" class="slider" id="hueSlider" min="0" max="360" value="212">
+                </div>
+                <div class="slider-group">
+                    <label>Saturation <span id="satValue">100%</span></label>
+                    <input type="range" class="slider" id="satSlider" min="0" max="100" value="100">
+                </div>
+                <div class="slider-group">
+                    <label>Lightness <span id="lightValue">67%</span></label>
+                    <input type="range" class="slider" id="lightSlider" min="0" max="100" value="67">
+                </div>
+            </div>
+            
+            <div class="contrast-section">
+                <h3>⚖️ Contrast Checker (WCAG)</h3>
+                <div class="contrast-colors">
+                    <div class="contrast-color">
+                        <label>Background</label>
+                        <div class="contrast-preview" id="bgPreview" style="background: #ffffff; color: #000000;">Aa</div>
+                        <input type="text" class="contrast-input" id="bgColor" value="#ffffff" onchange="updateContrast()">
+                    </div>
+                    <div class="contrast-color">
+                        <label>Text</label>
+                        <div class="contrast-preview" id="textPreview" style="background: #000000; color: #ffffff;">Aa</div>
+                        <input type="text" class="contrast-input" id="textColor" value="#000000" onchange="updateContrast()">
+                    </div>
+                </div>
+                <div class="contrast-result">
+                    <span class="contrast-ratio" id="contrastRatio">21.00</span>
+                    <span class="contrast-badge pass" id="aaNormal">AA Normal ✓</span>
+                    <span class="contrast-badge pass" id="aaaNormal">AAA Normal ✓</span>
+                    <span class="contrast-badge pass" id="aaLarge">AA Large ✓</span>
+                </div>
+            </div>
+            
+            <div class="palette-section">
+                <h3>🎨 Generated Palette</h3>
+                <div class="palette-grid" id="paletteGrid"></div>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="saved-colors">
+                <h4>💾 Saved Colors</h4>
+                <div class="saved-list" id="savedList"></div>
+                <button class="random-btn" style="width: 100%; margin-top: 0.75rem;" onclick="saveCurrentColor()">+ Save Current</button>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Elements
+                const colorPicker = document.getElementById('colorPicker');
+                const hexValue = document.getElementById('hexValue');
+                const rgbValue = document.getElementById('rgbValue');
+                const hslValue = document.getElementById('hslValue');
+                const cssValue = document.getElementById('cssValue');
+                
+                const hueSlider = document.getElementById('hueSlider');
+                const satSlider = document.getElementById('satSlider');
+                const lightSlider = document.getElementById('lightSlider');
+                
+                const hueValue = document.getElementById('hueValue');
+                const satValue = document.getElementById('satValue');
+                const lightValue = document.getElementById('lightValue');
+                
+                const paletteGrid = document.getElementById('paletteGrid');
+                const savedList = document.getElementById('savedList');
+                
+                let savedColors = [];
+                
+                // HEX to RGB
+                function hexToRgb(hex) {
+                    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                    return result ? {
+                        r: parseInt(result[1], 16),
+                        g: parseInt(result[2], 16),
+                        b: parseInt(result[3], 16)
+                    } : null;
+                }
+                
+                // RGB to HEX
+                function rgbToHex(r, g, b) {
+                    return '#' + [r, g, b].map(function(x) {
+                        const hex = Math.round(x).toString(16);
+                        return hex.length === 1 ? '0' + hex : hex;
+                    }).join('');
+                }
+                
+                // RGB to HSL
+                function rgbToHsl(r, g, b) {
+                    r /= 255; g /= 255; b /= 255;
+                    const max = Math.max(r, g, b);
+                    const min = Math.min(r, g, b);
+                    let h, s, l = (max + min) / 2;
+                    
+                    if (max === min) {
+                        h = s = 0;
+                    } else {
+                        const d = max - min;
+                        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                        switch (max) {
+                            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                            case g: h = (b - r) / d + 2; break;
+                            case b: h = (r - g) / d + 4; break;
+                        }
+                        h /= 6;
+                    }
+                    
+                    return {
+                        h: Math.round(h * 360),
+                        s: Math.round(s * 100),
+                        l: Math.round(l * 100)
+                    };
+                }
+                
+                // HSL to RGB
+                function hslToRgb(h, s, l) {
+                    h /= 360; s /= 100; l /= 100;
+                    let r, g, b;
+                    
+                    if (s === 0) {
+                        r = g = b = l;
+                    } else {
+                        const hue2rgb = function(p, q, t) {
+                            if (t < 0) t += 1;
+                            if (t > 1) t -= 1;
+                            if (t < 1/6) return p + (q - p) * 6 * t;
+                            if (t < 1/2) return q;
+                            if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                            return p;
+                        };
+                        
+                        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                        const p = 2 * l - q;
+                        r = hue2rgb(p, q, h + 1/3);
+                        g = hue2rgb(p, q, h);
+                        b = hue2rgb(p, q, h - 1/3);
+                    }
+                    
+                    return {
+                        r: Math.round(r * 255),
+                        g: Math.round(g * 255),
+                        b: Math.round(b * 255)
+                    };
+                }
+                
+                // Update color from picker
+                function updateFromPicker() {
+                    const hex = colorPicker.value;
+                    const rgb = hexToRgb(hex);
+                    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+                    
+                    updateValues(hex, rgb, hsl);
+                    updateSliders(hsl);
+                    generatePalette(hsl);
+                    saveColor();
+                }
+                
+                // Update from sliders
+                function updateFromSliders() {
+                    const h = parseInt(hueSlider.value);
+                    const s = parseInt(satSlider.value);
+                    const l = parseInt(lightSlider.value);
+                    
+                    const rgb = hslToRgb(h, s, l);
+                    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+                    
+                    hueValue.textContent = h + '°';
+                    satValue.textContent = s + '%';
+                    lightValue.textContent = l + '%';
+                    
+                    colorPicker.value = hex;
+                    updateValues(hex, rgb, { h, s, l });
+                    generatePalette({ h, s, l });
+                    saveColor();
+                }
+                
+                // Update value displays
+                function updateValues(hex, rgb, hsl) {
+                    hexValue.value = hex;
+                    rgbValue.value = 'rgb(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ')';
+                    hslValue.value = 'hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)';
+                    cssValue.value = 'color: ' + hex + ';';
+                }
+                
+                // Update sliders
+                function updateSliders(hsl) {
+                    hueSlider.value = hsl.h;
+                    satSlider.value = hsl.s;
+                    lightSlider.value = hsl.l;
+                    hueValue.textContent = hsl.h + '°';
+                    satValue.textContent = hsl.s + '%';
+                    lightValue.textContent = hsl.l + '%';
+                }
+                
+                // Generate palette
+                function generatePalette(hsl) {
+                    let html = '';
+                    
+                    // Shades
+                    for (let i = 0; i <= 100; i += 10) {
+                        const rgb = hslToRgb(hsl.h, hsl.s, i);
+                        const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+                        html += '<div class="palette-color" style="background: ' + hex + '" onclick="setColor(\'' + hex + '\')"><span>' + hex + '</span></div>';
+                    }
+                    
+                    paletteGrid.innerHTML = html;
+                }
+                
+                // Set color
+                window.setColor = function(hex) {
+                    colorPicker.value = hex;
+                    updateFromPicker();
+                };
+                
+                // Random color
+                window.randomColor = function() {
+                    const hex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+                    colorPicker.value = hex;
+                    updateFromPicker();
+                };
+                
+                // Copy value
+                window.copyValue = function(id) {
+                    const input = document.getElementById(id);
+                    navigator.clipboard.writeText(input.value).then(function() {
+                        showToast('Copied: ' + input.value);
+                    });
+                };
+                
+                // Contrast checker
+                window.updateContrast = function() {
+                    const bg = document.getElementById('bgColor').value;
+                    const text = document.getElementById('textColor').value;
+                    
+                    const bgPreview = document.getElementById('bgPreview');
+                    const textPreview = document.getElementById('textPreview');
+                    
+                    bgPreview.style.background = bg;
+                    bgPreview.style.color = text;
+                    textPreview.style.background = text;
+                    textPreview.style.color = bg;
+                    
+                    const ratio = getContrastRatio(bg, text);
+                    document.getElementById('contrastRatio').textContent = ratio.toFixed(2);
+                    
+                    // Update badges
+                    updateBadge('aaNormal', ratio >= 4.5);
+                    updateBadge('aaaNormal', ratio >= 7);
+                    updateBadge('aaLarge', ratio >= 3);
+                };
+                
+                function updateBadge(id, pass) {
+                    const badge = document.getElementById(id);
+                    badge.className = 'contrast-badge ' + (pass ? 'pass' : 'fail');
+                    badge.textContent = badge.textContent.replace(/[✓✗]/, pass ? '✓' : '✗');
+                }
+                
+                function getContrastRatio(hex1, hex2) {
+                    const lum1 = getLuminance(hex1);
+                    const lum2 = getLuminance(hex2);
+                    const brightest = Math.max(lum1, lum2);
+                    const darkest = Math.min(lum1, lum2);
+                    return (brightest + 0.05) / (darkest + 0.05);
+                }
+                
+                function getLuminance(hex) {
+                    const rgb = hexToRgb(hex);
+                    if (!rgb) return 0;
+                    
+                    const a = [rgb.r, rgb.g, rgb.b].map(function(v) {
+                        v /= 255;
+                        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                    });
+                    
+                    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+                }
+                
+                // Save current color
+                window.saveCurrentColor = function() {
+                    const hex = hexValue.value;
+                    if (!savedColors.includes(hex)) {
+                        savedColors.push(hex);
+                        if (savedColors.length > 20) savedColors.shift();
+                        renderSavedColors();
+                        
+                        try {
+                            localStorage.setItem('dtp_saved_colors', JSON.stringify(savedColors));
+                        } catch (e) {
+                            console.warn('Error saving colors:', e.message);
+                        }
+                        
+                        showToast('Color saved!');
+                    }
+                };
+                
+                // Render saved colors
+                function renderSavedColors() {
+                    savedList.innerHTML = '';
+                    savedColors.forEach(function(color) {
+                        const item = document.createElement('div');
+                        item.className = 'saved-item';
+                        item.style.background = color;
+                        item.onclick = function() { setColor(color); };
+                        savedList.appendChild(item);
+                    });
+                }
+                
+                // Load saved colors
+                function loadSavedColors() {
+                    try {
+                        const saved = localStorage.getItem('dtp_saved_colors');
+                        if (saved) {
+                            savedColors = JSON.parse(saved);
+                            renderSavedColors();
+                        }
+                        
+                        const lastColor = localStorage.getItem('dtp_last_color');
+                        if (lastColor) {
+                            colorPicker.value = lastColor;
+                            updateFromPicker();
+                        }
+                    } catch (e) {
+                        console.warn('Error loading colors:', e.message);
+                    }
+                }
+                
+                // Save current color to localStorage
+                function saveColor() {
+                    try {
+                        localStorage.setItem('dtp_last_color', colorPicker.value);
+                    } catch (e) {
+                        console.warn('Error saving color:', e.message);
+                    }
+                }
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/color-palette.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast
+                function showToast(message) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Event listeners
+                colorPicker.addEventListener('input', updateFromPicker);
+                hueSlider.addEventListener('input', updateFromSliders);
+                satSlider.addEventListener('input', updateFromSliders);
+                lightSlider.addEventListener('input', updateFromSliders);
+                
+                // Initialize
+                loadSavedColors();
+                updateFromPicker();
+                updateContrast();
+                
+                console.log('✅ Color Palette loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>

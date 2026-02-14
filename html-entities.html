@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free HTML Entities Encoder/Decoder. Convert special characters to HTML entities and vice versa. Essential for secure web development.">
+    <meta name="keywords" content="HTML entities encoder, HTML entities decoder, HTML escape, HTML unescape, special characters">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="HTML Entities Encoder/Decoder - Free Tool">
+    <meta property="og:description" content="Encode and decode HTML entities instantly. Privacy-focused developer tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/html-entities.html">
+    <title>HTML Entities Encoder/Decoder - Free Online Tool | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Mode Toggle */
+        .mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.4rem;
+        }
+        
+        .mode-btn {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .mode-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        /* Editor Area */
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .editor-panel {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .panel-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .panel-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .panel-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        .editor-textarea {
+            width: 100%;
+            min-height: 300px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .editor-textarea:focus {
+            border-color: var(--accent);
+        }
+        
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .action-btn.secondary:hover {
+            background: var(--border);
+        }
+        
+        /* Common Entities */
+        .entities-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .entities-section h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .entities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.5rem;
+        }
+        
+        .entity-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .entity-item:hover {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+        }
+        
+        .entity-char {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .entity-code {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* Info Panel */
+        .info-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .info-panel h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .info-panel p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+            
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .entities-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>&lt;/&gt; HTML Entities</h1>
+                <p>Encode and decode HTML entities for secure web characters.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="encodeMode" onclick="setMode('encode')">Encode to Entities</button>
+                <button class="mode-btn" id="decodeMode" onclick="setMode('decode')">Decode Entities</button>
+            </div>
+            
+            <div class="editor-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label" id="inputLabel">Plain Text</span>
+                        <div class="panel-actions">
+                            <button class="panel-btn" onclick="clearInput()">Clear</button>
+                            <button class="panel-btn" onclick="pasteInput()">Paste</button>
+                        </div>
+                    </div>
+                    <textarea id="inputText" class="editor-textarea" placeholder="Enter text here..."></textarea>
+                </div>
+                
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label" id="outputLabel">HTML Entities</span>
+                        <div class="panel-actions">
+                            <button class="panel-btn" onclick="copyOutput()">Copy</button>
+                            <button class="panel-btn" onclick="downloadOutput()">Download</button>
+                        </div>
+                    </div>
+                    <textarea id="outputText" class="editor-textarea" placeholder="Result will appear here..." readonly></textarea>
+                </div>
+            </div>
+            
+            <div class="action-bar">
+                <button class="action-btn primary" id="convertBtn" onclick="convert()">🔄 Encode</button>
+                <button class="action-btn secondary" onclick="swap()">⇄ Swap</button>
+                <button class="action-btn secondary" onclick="encodeAll()">🔒 Encode All</button>
+            </div>
+            
+            <div class="entities-section">
+                <h3>📋 Common Entities (Click to insert)</h3>
+                <div class="entities-grid">
+                    <div class="entity-item" onclick="insertEntity('&amp;lt;')"><span class="entity-char">&lt;</span><span class="entity-code">&amp;lt;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;gt;')"><span class="entity-char">&gt;</span><span class="entity-code">&amp;gt;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;amp;')"><span class="entity-char">&amp;</span><span class="entity-code">&amp;amp;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;quot;')"><span class="entity-char">"</span><span class="entity-code">&amp;quot;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;apos;')"><span class="entity-char">'</span><span class="entity-code">&amp;apos;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;nbsp;')"><span class="entity-char"> </span><span class="entity-code">&amp;nbsp;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;copy;')"><span class="entity-char">©</span><span class="entity-code">&amp;copy;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;reg;')"><span class="entity-char">®</span><span class="entity-code">&amp;reg;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;trade;')"><span class="entity-char">™</span><span class="entity-code">&amp;trade;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;euro;')"><span class="entity-char">€</span><span class="entity-code">&amp;euro;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;pound;')"><span class="entity-char">£</span><span class="entity-code">&amp;pound;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;yen;')"><span class="entity-char">¥</span><span class="entity-code">&amp;yen;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;mdash;')"><span class="entity-char">—</span><span class="entity-code">&amp;mdash;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;ndash;')"><span class="entity-char">–</span><span class="entity-code">&amp;ndash;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;hellip;')"><span class="entity-char">…</span><span class="entity-code">&amp;hellip;</span></div>
+                    <div class="entity-item" onclick="insertEntity('&amp;bull;')"><span class="entity-char">•</span><span class="entity-code">&amp;bull;</span></div>
+                </div>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="info-panel">
+                <h4>ℹ️ Why Encode?</h4>
+                <p>HTML encoding is essential for:</p>
+                <ul style="margin-top: 0.5rem; padding-left: 1rem; color: var(--text-secondary); font-size: 0.8rem;">
+                    <li>Preventing XSS attacks</li>
+                    <li>Displaying code examples</li>
+                    <li>Special characters in HTML</li>
+                    <li>Email template creation</li>
+                </ul>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Elements
+                const inputText = document.getElementById('inputText');
+                const outputText = document.getElementById('outputText');
+                const encodeMode = document.getElementById('encodeMode');
+                const decodeMode = document.getElementById('decodeMode');
+                const inputLabel = document.getElementById('inputLabel');
+                const outputLabel = document.getElementById('outputLabel');
+                const convertBtn = document.getElementById('convertBtn');
+                
+                let currentMode = 'encode';
+                
+                // HTML entities map
+                const htmlEntities = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&apos;',
+                    ' ': '&nbsp;'
+                };
+                
+                // Set mode
+                window.setMode = function(mode) {
+                    currentMode = mode;
+                    
+                    if (mode === 'encode') {
+                        encodeMode.classList.add('active');
+                        decodeMode.classList.remove('active');
+                        inputLabel.textContent = 'Plain Text';
+                        outputLabel.textContent = 'HTML Entities';
+                        convertBtn.textContent = '🔄 Encode';
+                    } else {
+                        encodeMode.classList.remove('active');
+                        decodeMode.classList.add('active');
+                        inputLabel.textContent = 'HTML Entities';
+                        outputLabel.textContent = 'Plain Text';
+                        convertBtn.textContent = '🔄 Decode';
+                    }
+                    
+                    outputText.value = '';
+                    
+                    try {
+                        localStorage.setItem('dtp_html_mode', mode);
+                    } catch (e) {
+                        console.warn('Error saving mode:', e.message);
+                    }
+                };
+                
+                // Convert
+                window.convert = function() {
+                    const text = inputText.value;
+                    if (!text) {
+                        showToast('Please enter some text', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        if (currentMode === 'encode') {
+                            outputText.value = encodeHtml(text);
+                        } else {
+                            outputText.value = decodeHtml(text);
+                        }
+                        showToast(currentMode === 'encode' ? 'Encoded!' : 'Decoded!');
+                    } catch (error) {
+                        outputText.value = 'Error: ' + error.message;
+                        showToast('Conversion failed', 'error');
+                    }
+                };
+                
+                // Encode HTML (basic)
+                function encodeHtml(text) {
+                    return text
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&apos;');
+                }
+                
+                // Decode HTML
+                function decodeHtml(text) {
+                    const textarea = document.createElement('textarea');
+                    textarea.innerHTML = text
+                        .replace(/&lt;/g, '<')
+                        .replace(/&gt;/g, '>')
+                        .replace(/&quot;/g, '"')
+                        .replace(/&apos;/g, "'")
+                        .replace(/&amp;/g, '&');
+                    return textarea.value;
+                }
+                
+                // Encode all characters
+                window.encodeAll = function() {
+                    const text = inputText.value;
+                    if (!text) {
+                        showToast('Please enter some text', 'error');
+                        return;
+                    }
+                    
+                    let encoded = '';
+                    for (let i = 0; i < text.length; i++) {
+                        encoded += '&#' + text.charCodeAt(i) + ';';
+                    }
+                    outputText.value = encoded;
+                    showToast('All characters encoded!');
+                };
+                
+                // Swap
+                window.swap = function() {
+                    const temp = inputText.value;
+                    inputText.value = outputText.value;
+                    outputText.value = temp;
+                    
+                    setMode(currentMode === 'encode' ? 'decode' : 'encode');
+                };
+                
+                // Insert entity
+                window.insertEntity = function(entity) {
+                    const start = inputText.selectionStart;
+                    const end = inputText.selectionEnd;
+                    const text = inputText.value;
+                    
+                    inputText.value = text.substring(0, start) + entity + text.substring(end);
+                    inputText.selectionStart = inputText.selectionEnd = start + entity.length;
+                    inputText.focus();
+                };
+                
+                // Clear input
+                window.clearInput = function() {
+                    inputText.value = '';
+                    outputText.value = '';
+                };
+                
+                // Paste input
+                window.pasteInput = async function() {
+                    try {
+                        const text = await navigator.clipboard.readText();
+                        inputText.value = text;
+                        showToast('Pasted from clipboard');
+                    } catch (e) {
+                        showToast('Unable to paste', 'error');
+                    }
+                };
+                
+                // Copy output
+                window.copyOutput = function() {
+                    const text = outputText.value;
+                    if (!text) {
+                        showToast('Nothing to copy', 'error');
+                        return;
+                    }
+                    
+                    navigator.clipboard.writeText(text).then(function() {
+                        showToast('Copied to clipboard!');
+                    }).catch(function() {
+                        showToast('Failed to copy', 'error');
+                    });
+                };
+                
+                // Download output
+                window.downloadOutput = function() {
+                    const text = outputText.value;
+                    if (!text) {
+                        showToast('Nothing to download', 'error');
+                        return;
+                    }
+                    
+                    const blob = new Blob([text], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = currentMode === 'encode' ? 'encoded.txt' : 'decoded.txt';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('Downloaded!');
+                };
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/html-entities.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast
+                function showToast(message, type) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.style.background = type === 'error' ? 'var(--error)' : 'var(--success)';
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Load saved mode
+                function loadSettings() {
+                    try {
+                        const savedMode = localStorage.getItem('dtp_html_mode');
+                        if (savedMode) {
+                            setMode(savedMode);
+                        }
+                        
+                        const savedInput = localStorage.getItem('dtp_html_input');
+                        if (savedInput) {
+                            inputText.value = savedInput;
+                        }
+                    } catch (e) {
+                        console.warn('Error loading settings:', e.message);
+                    }
+                }
+                
+                // Auto-save input
+                inputText.addEventListener('input', function() {
+                    try {
+                        localStorage.setItem('dtp_html_input', this.value);
+                    } catch (e) {
+                        console.warn('Error saving input:', e.message);
+                    }
+                });
+                
+                // Initialize
+                loadSettings();
+                
+                console.log('✅ HTML Entities loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>

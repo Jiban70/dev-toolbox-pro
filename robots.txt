@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiban70.github.io/dev-toolbox-pro/sitemap.xml
+
+# DevToolbox Pro - Free Developer Tools
+# All tools are free to use and index

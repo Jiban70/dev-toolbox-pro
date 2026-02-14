@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevToolbox Pro - Free online developer tools: JSON formatter, password generator, base64 encoder, color palette, markdown preview, and more. 100% private, no data leaves your browser.">
+    <meta name="keywords" content="developer tools, JSON formatter, password generator, base64 encoder, color picker, markdown editor, CSS generator, SVG generator, unit converter, diff checker">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="DevToolbox Pro - Free Developer Tools Suite">
+    <meta property="og:description" content="10+ essential developer tools. 100% private, fast, and free. No signup required.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevToolbox Pro - Free Developer Tools">
+    <meta name="twitter:description" content="Essential tools for developers. Privacy-first, browser-based utilities.">
+    <title>DevToolbox Pro - Free Developer Tools Suite | JSON Formatter, Password Generator & More</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --warning: #f0883e;
+            --error: #f85149;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header & Sponsor */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        /* Sponsor Placeholder */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        
+        .sponsor-placeholder:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Partner Badge */
+        .partner-badge {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .partner-badge strong {
+            color: var(--accent);
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        .privacy-badge::before {
+            content: "🔒";
+        }
+        
+        /* Tools Grid */
+        .tools-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 4rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #a371f7);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(88, 166, 255, 0.1);
+        }
+        
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .tool-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .tool-tag {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            color: var(--accent);
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+            }
+        }
+        
+        /* Loading animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tool-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .tool-card:nth-child(1) { animation-delay: 0.05s; }
+        .tool-card:nth-child(2) { animation-delay: 0.1s; }
+        .tool-card:nth-child(3) { animation-delay: 0.15s; }
+        .tool-card:nth-child(4) { animation-delay: 0.2s; }
+        .tool-card:nth-child(5) { animation-delay: 0.25s; }
+        .tool-card:nth-child(6) { animation-delay: 0.3s; }
+        .tool-card:nth-child(7) { animation-delay: 0.35s; }
+        .tool-card:nth-child(8) { animation-delay: 0.4s; }
+        .tool-card:nth-child(9) { animation-delay: 0.45s; }
+        .tool-card:nth-child(10) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🧰</div>
+                <div class="logo-text">Dev<span>Toolbox</span></div>
+            </a>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us: Reach 10M+ Users</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50 - Sponsorship</span>
+                </div>
+            </div>
+            
+            <div class="partner-badge">
+                <strong>Partner with us</strong>
+                Reach 10M+ Users<br>
+                sponsor.me.website@gmail.com
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h1>Essential Tools for Developers</h1>
+        <p>10+ free, privacy-focused developer utilities. No signup, no data collection, 100% browser-based.</p>
+        <div class="privacy-badge">Privacy Guaranteed: Data never leaves your browser</div>
+    </section>
+    
+    <section class="tools-section">
+        <h2 class="section-title">🔧 All Tools</h2>
+        <div class="tools-grid">
+            <a href="json-formatter.html" class="tool-card">
+                <div class="tool-icon">📋</div>
+                <h3>JSON Formatter</h3>
+                <p>Beautify, minify, and validate JSON data with syntax highlighting and error detection.</p>
+                <span class="tool-tag">Formatter</span>
+            </a>
+            
+            <a href="css-glassmorphism.html" class="tool-card">
+                <div class="tool-icon">🔮</div>
+                <h3>CSS Glassmorphism</h3>
+                <p>Generate beautiful glass-like CSS effects with customizable blur, opacity, and colors.</p>
+                <span class="tool-tag">Generator</span>
+            </a>
+            
+            <a href="svg-blob-generator.html" class="tool-card">
+                <div class="tool-icon">🎨</div>
+                <h3>SVG Blob Generator</h3>
+                <p>Create organic, random SVG shapes for backgrounds, illustrations, and design elements.</p>
+                <span class="tool-tag">Generator</span>
+            </a>
+            
+            <a href="password-generator.html" class="tool-card">
+                <div class="tool-icon">🔐</div>
+                <h3>Password Generator</h3>
+                <p>Generate high-entropy, secure passwords with customizable length and character sets.</p>
+                <span class="tool-tag">Security</span>
+            </a>
+            
+            <a href="unit-converter.html" class="tool-card">
+                <div class="tool-icon">📏</div>
+                <h3>Unit Converter</h3>
+                <p>Convert pixels to REM/EM, and other CSS units essential for responsive design.</p>
+                <span class="tool-tag">Converter</span>
+            </a>
+            
+            <a href="base64-encoder.html" class="tool-card">
+                <div class="tool-icon">🔢</div>
+                <h3>Base64 Encoder/Decoder</h3>
+                <p>Instantly encode text to Base64 or decode Base64 back to text.</p>
+                <span class="tool-tag">Encoder</span>
+            </a>
+            
+            <a href="html-entities.html" class="tool-card">
+                <div class="tool-icon">&lt;/&gt;</div>
+                <h3>HTML Entities</h3>
+                <p>Encode and decode HTML entities for secure web content and special characters.</p>
+                <span class="tool-tag">Encoder</span>
+            </a>
+            
+            <a href="markdown-preview.html" class="tool-card">
+                <div class="tool-icon">📝</div>
+                <h3>Markdown Preview</h3>
+                <p>Live-rendering Markdown editor with split-screen preview and export options.</p>
+                <span class="tool-tag">Editor</span>
+            </a>
+            
+            <a href="diff-checker.html" class="tool-card">
+                <div class="tool-icon">⚖️</div>
+                <h3>Diff Checker</h3>
+                <p>Compare two text blocks and highlight differences with side-by-side view.</p>
+                <span class="tool-tag">Comparer</span>
+            </a>
+            
+            <a href="color-palette.html" class="tool-card">
+                <div class="tool-icon">🎨</div>
+                <h3>Color Palette</h3>
+                <p>HEX/RGB/HSL color mixer, converter, and contrast checker for accessibility.</p>
+                <span class="tool-tag">Design</span>
+            </a>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DevToolbox Pro. All tools are free and open source.</p>
+            <p>Made with ❤️ for developers worldwide.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="https://github.com/Jiban70/dev-toolbox-pro" target="_blank">GitHub</a>
+                <a href="mailto:sponsor.me.website@gmail.com">Sponsor</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            try {
+                // Initialize - check localStorage availability
+                const testKey = '__test__';
+                localStorage.setItem(testKey, 'test');
+                localStorage.removeItem(testKey);
+                
+                // Save visitor preference for theme (future expansion)
+                const prefs = JSON.parse(localStorage.getItem('dtp_prefs') || '{}');
+                
+                // Track tool clicks for analytics (local only)
+                document.querySelectorAll('.tool-card').forEach(card => {
+                    card.addEventListener('click', function(e) {
+                        const toolName = this.querySelector('h3').textContent;
+                        const clicks = JSON.parse(localStorage.getItem('dtp_clicks') || '{}');
+                        clicks[toolName] = (clicks[toolName] || 0) + 1;
+                        localStorage.setItem('dtp_clicks', JSON.stringify(clicks));
+                    });
+                });
+                
+                console.log('✅ DevToolbox Pro loaded successfully');
+                
+            } catch (error) {
+                console.warn('localStorage not available:', error.message);
+            }
+        })();
+    </script>
+</body>
+</html>

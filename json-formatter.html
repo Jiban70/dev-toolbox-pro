@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JSON formatter, validator, and beautifier. Format, minify, and validate JSON data with syntax highlighting. 100% private - data never leaves your browser.">
+    <meta name="keywords" content="JSON formatter, JSON validator, JSON beautifier, JSON minifier, online JSON tool">
+    <meta name="author" content="DevToolbox Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="JSON Formatter & Validator - Free Online Tool">
+    <meta property="og:description" content="Format, validate, and beautify JSON data instantly. Privacy-focused, no data sent to servers.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/dev-toolbox-pro/json-formatter.html">
+    <title>JSON Formatter & Validator - Free Online JSON Beautifier | DevToolbox Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --border: #30363d;
+            --success: #238636;
+            --error: #f85149;
+            --warning: #f0883e;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .share-btn:hover {
+            background: var(--accent-hover);
+        }
+        
+        /* Sponsor */
+        .sponsor-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .sponsor-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+        
+        .sponsor-placeholder {
+            width: 728px;
+            height: 90px;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .sponsor-mobile {
+            display: none;
+            width: 320px;
+            height: 50px;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .tool-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .tool-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .tool-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(35, 134, 54, 0.15);
+            color: #3fb950;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        /* Editor Area */
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .editor-panel {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .panel-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .icon-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .icon-btn:hover {
+            background: var(--border);
+            color: var(--text-primary);
+        }
+        
+        .editor-textarea {
+            width: 100%;
+            min-height: 400px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .editor-textarea:focus {
+            border-color: var(--accent);
+        }
+        
+        .output-panel {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 400px;
+            overflow: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .output-panel.error {
+            border-color: var(--error);
+            color: var(--error);
+        }
+        
+        .output-panel.success {
+            border-color: var(--success);
+        }
+        
+        /* JSON Syntax Highlighting */
+        .json-key { color: #7ee787; }
+        .json-string { color: #a5d6ff; }
+        .json-number { color: #79c0ff; }
+        .json-boolean { color: #ff7b72; }
+        .json-null { color: #ff7b72; }
+        
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .action-btn.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        
+        .action-btn.secondary:hover {
+            background: var(--border);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .sidebar-ad {
+            width: 300px;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .sidebar-ad .ad-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .partner-card h4 {
+            font-size: 0.875rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+        
+        /* Options Panel */
+        .options-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .options-panel h4 {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .option-row label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .option-row input[type="number"] {
+            width: 60px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.35rem;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+        }
+        
+        .option-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Status */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        
+        .status-indicator.valid {
+            color: var(--success);
+        }
+        
+        .status-indicator.invalid {
+            color: var(--error);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sponsor-placeholder {
+                display: none;
+            }
+            
+            .sponsor-mobile {
+                display: flex;
+            }
+            
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-left, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-left">
+                <a href="index.html" class="back-btn">← Back to Home</a>
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🧰</div>
+                    <div class="logo-text">Dev<span>Toolbox</span></div>
+                </a>
+            </div>
+            
+            <div class="sponsor-container">
+                <span class="sponsor-label">Sponsorship</span>
+                <div class="sponsor-placeholder">
+                    <span>728x90 - Partner with us</span>
+                </div>
+                <div class="sponsor-placeholder sponsor-mobile">
+                    <span>320x50</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="share-btn" onclick="shareTool()">🔗 Share Tool</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-container">
+        <section class="tool-section">
+            <div class="tool-header">
+                <h1>📋 JSON Formatter</h1>
+                <p>Beautify, minify, and validate JSON data with syntax highlighting and error detection.</p>
+                <div class="privacy-badge">🔒 Privacy Guaranteed: Data never leaves your browser</div>
+            </div>
+            
+            <div class="editor-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Input JSON</span>
+                        <div class="panel-actions">
+                            <button class="icon-btn" onclick="clearInput()" title="Clear">🗑️</button>
+                            <button class="icon-btn" onclick="pasteInput()" title="Paste">📋</button>
+                            <button class="icon-btn" onclick="loadSample()" title="Sample">📄</button>
+                        </div>
+                    </div>
+                    <textarea id="jsonInput" class="editor-textarea" placeholder="Paste your JSON here..."></textarea>
+                    <div class="status-bar">
+                        <span id="charCount">0 characters</span>
+                        <span id="validationStatus" class="status-indicator">Waiting for input...</span>
+                    </div>
+                </div>
+                
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <span class="panel-label">Output</span>
+                        <div class="panel-actions">
+                            <button class="icon-btn" onclick="copyOutput()" title="Copy">📋</button>
+                            <button class="icon-btn" onclick="downloadOutput()" title="Download">💾</button>
+                        </div>
+                    </div>
+                    <div id="jsonOutput" class="output-panel">Formatted JSON will appear here...</div>
+                </div>
+            </div>
+            
+            <div class="action-bar">
+                <button class="action-btn primary" onclick="formatJSON()">✨ Format (Beautify)</button>
+                <button class="action-btn secondary" onclick="minifyJSON()">🗜️ Minify</button>
+                <button class="action-btn secondary" onclick="validateJSON()">✓ Validate</button>
+                <button class="action-btn secondary" onclick="escapeJSON()">\ Escape</button>
+                <button class="action-btn secondary" onclick="unescapeJSON()">Unescape</button>
+            </div>
+        </section>
+        
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <span class="ad-label">Sponsorship</span>
+                <span>300x250<br>Partner with us<br>Reach 10M+ Users</span>
+            </div>
+            
+            <div class="options-panel">
+                <h4>⚙️ Options</h4>
+                <div class="option-row">
+                    <label>Indent Size</label>
+                    <input type="number" id="indentSize" value="2" min="1" max="8">
+                </div>
+                <div class="option-row">
+                    <label>Sort Keys</label>
+                    <input type="checkbox" id="sortKeys">
+                </div>
+                <div class="option-row">
+                    <label>Quote Names</label>
+                    <input type="checkbox" id="quoteNames" checked>
+                </div>
+            </div>
+            
+            <div class="partner-card">
+                <h4>Partner with us</h4>
+                <p>Reach 10M+ developers</p>
+                <a href="mailto:sponsor.me.website@gmail.com">sponsor.me.website@gmail.com</a>
+            </div>
+        </aside>
+    </main>
+    
+    <div id="toast" class="toast">Copied to clipboard!</div>
+    
+    <script>
+        (function() {
+            'use strict';
+            
+            // Initialize
+            try {
+                const input = document.getElementById('jsonInput');
+                const output = document.getElementById('jsonOutput');
+                const charCount = document.getElementById('charCount');
+                const validationStatus = document.getElementById('validationStatus');
+                
+                // Load saved input
+                const saved = localStorage.getItem('dtp_json_input');
+                if (saved) {
+                    input.value = saved;
+                    updateCharCount();
+                    validateJSON();
+                }
+                
+                // Auto-save
+                input.addEventListener('input', function() {
+                    try {
+                        localStorage.setItem('dtp_json_input', this.value);
+                        updateCharCount();
+                    } catch (e) {
+                        console.warn('localStorage error:', e.message);
+                    }
+                });
+                
+                function updateCharCount() {
+                    const count = input.value.length;
+                    charCount.textContent = count + ' character' + (count !== 1 ? 's' : '');
+                }
+                
+                // Format JSON
+                window.formatJSON = function() {
+                    try {
+                        const text = input.value.trim();
+                        if (!text) {
+                            showToast('Please enter JSON data', 'error');
+                            return;
+                        }
+                        
+                        let obj = JSON.parse(text);
+                        
+                        if (document.getElementById('sortKeys').checked) {
+                            obj = sortObjectKeys(obj);
+                        }
+                        
+                        const indent = parseInt(document.getElementById('indentSize').value) || 2;
+                        const formatted = JSON.stringify(obj, null, indent);
+                        
+                        output.innerHTML = syntaxHighlight(formatted);
+                        output.className = 'output-panel success';
+                        validationStatus.innerHTML = '✓ Valid JSON';
+                        validationStatus.className = 'status-indicator valid';
+                        
+                    } catch (error) {
+                        output.textContent = 'Error: ' + error.message;
+                        output.className = 'output-panel error';
+                        validationStatus.innerHTML = '✗ Invalid JSON';
+                        validationStatus.className = 'status-indicator invalid';
+                    }
+                };
+                
+                // Minify JSON
+                window.minifyJSON = function() {
+                    try {
+                        const text = input.value.trim();
+                        if (!text) {
+                            showToast('Please enter JSON data', 'error');
+                            return;
+                        }
+                        
+                        const obj = JSON.parse(text);
+                        const minified = JSON.stringify(obj);
+                        
+                        output.textContent = minified;
+                        output.className = 'output-panel success';
+                        
+                    } catch (error) {
+                        output.textContent = 'Error: ' + error.message;
+                        output.className = 'output-panel error';
+                    }
+                };
+                
+                // Validate JSON
+                window.validateJSON = function() {
+                    try {
+                        const text = input.value.trim();
+                        if (!text) {
+                            validationStatus.innerHTML = 'Waiting for input...';
+                            validationStatus.className = 'status-indicator';
+                            return;
+                        }
+                        
+                        JSON.parse(text);
+                        validationStatus.innerHTML = '✓ Valid JSON';
+                        validationStatus.className = 'status-indicator valid';
+                        showToast('JSON is valid!');
+                        
+                    } catch (error) {
+                        validationStatus.innerHTML = '✗ Invalid: ' + error.message;
+                        validationStatus.className = 'status-indicator invalid';
+                    }
+                };
+                
+                // Escape JSON
+                window.escapeJSON = function() {
+                    try {
+                        const text = input.value.trim();
+                        if (!text) return;
+                        
+                        const escaped = JSON.stringify(text).slice(1, -1);
+                        output.textContent = escaped;
+                        output.className = 'output-panel success';
+                        
+                    } catch (error) {
+                        output.textContent = 'Error: ' + error.message;
+                        output.className = 'output-panel error';
+                    }
+                };
+                
+                // Unescape JSON
+                window.unescapeJSON = function() {
+                    try {
+                        const text = input.value.trim();
+                        if (!text) return;
+                        
+                        const unescaped = JSON.parse('"' + text.replace(/"/g, '\\"') + '"');
+                        output.textContent = unescaped;
+                        output.className = 'output-panel success';
+                        
+                    } catch (error) {
+                        output.textContent = 'Error: ' + error.message;
+                        output.className = 'output-panel error';
+                    }
+                };
+                
+                // Syntax highlighting
+                function syntaxHighlight(json) {
+                    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    return json.replace(
+                        /("(?:\\"|[^"])*")(\s*:\s*)?/g,
+                        function(match, string, colon) {
+                            if (colon) {
+                                return '<span class="json-key">' + string + '</span>' + colon;
+                            }
+                            return '<span class="json-string">' + string + '</span>';
+                        }
+                    ).replace(/\b(true|false)\b/g, '<span class="json-boolean">$1</span>')
+                     .replace(/\b(null)\b/g, '<span class="json-null">$1</span>')
+                     .replace(/\b(\d+\.?\d*)\b/g, '<span class="json-number">$1</span>');
+                }
+                
+                // Sort object keys
+                function sortObjectKeys(obj) {
+                    if (Array.isArray(obj)) {
+                        return obj.map(sortObjectKeys);
+                    } else if (obj !== null && typeof obj === 'object') {
+                        return Object.keys(obj).sort().reduce(function(result, key) {
+                            result[key] = sortObjectKeys(obj[key]);
+                            return result;
+                        }, {});
+                    }
+                    return obj;
+                }
+                
+                // Clear input
+                window.clearInput = function() {
+                    input.value = '';
+                    output.textContent = 'Formatted JSON will appear here...';
+                    output.className = 'output-panel';
+                    localStorage.removeItem('dtp_json_input');
+                    updateCharCount();
+                };
+                
+                // Paste from clipboard
+                window.pasteInput = async function() {
+                    try {
+                        const text = await navigator.clipboard.readText();
+                        input.value = text;
+                        localStorage.setItem('dtp_json_input', text);
+                        updateCharCount();
+                        showToast('Pasted from clipboard');
+                    } catch (e) {
+                        showToast('Unable to paste', 'error');
+                    }
+                };
+                
+                // Load sample
+                window.loadSample = function() {
+                    const sample = {
+                        "name": "DevToolbox Pro",
+                        "version": "1.0.0",
+                        "tools": ["JSON Formatter", "Password Generator", "Base64 Encoder"],
+                        "features": {
+                            "privacy": true,
+                            "offline": true,
+                            "free": true
+                        },
+                        "stats": {
+                            "users": 10000000,
+                            "rating": 4.9
+                        }
+                    };
+                    input.value = JSON.stringify(sample, null, 2);
+                    localStorage.setItem('dtp_json_input', input.value);
+                    updateCharCount();
+                    formatJSON();
+                };
+                
+                // Copy output
+                window.copyOutput = function() {
+                    const text = output.textContent;
+                    if (!text || text === 'Formatted JSON will appear here...') {
+                        showToast('Nothing to copy', 'error');
+                        return;
+                    }
+                    
+                    navigator.clipboard.writeText(text).then(function() {
+                        showToast('Copied to clipboard!');
+                    }).catch(function() {
+                        showToast('Failed to copy', 'error');
+                    });
+                };
+                
+                // Download output
+                window.downloadOutput = function() {
+                    const text = output.textContent;
+                    if (!text || text === 'Formatted JSON will appear here...') {
+                        showToast('Nothing to download', 'error');
+                        return;
+                    }
+                    
+                    const blob = new Blob([text], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'formatted.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('Downloaded!');
+                };
+                
+                // Share tool
+                window.shareTool = function() {
+                    const url = 'https://jiban70.github.io/dev-toolbox-pro/json-formatter.html';
+                    navigator.clipboard.writeText(url).then(function() {
+                        showToast('Tool URL copied!');
+                    });
+                };
+                
+                // Toast notification
+                function showToast(message, type) {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = message;
+                    toast.style.background = type === 'error' ? 'var(--error)' : 'var(--success)';
+                    toast.classList.add('show');
+                    
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+                
+                // Keyboard shortcuts
+                document.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey || e.metaKey) {
+                        switch(e.key) {
+                            case 'Enter':
+                                e.preventDefault();
+                                formatJSON();
+                                break;
+                            case 's':
+                                e.preventDefault();
+                                downloadOutput();
+                                break;
+                        }
+                    }
+                });
+                
+                console.log('✅ JSON Formatter loaded successfully');
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        })();
+    </script>
+</body>
+</html>
